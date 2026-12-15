@@ -1,5 +1,5 @@
 /* Playa Mugrosa — service worker: arranque offline rápido */
-const CACHE = "playa-mugrosa-v3";
+const CACHE = "playa-mugrosa-v4";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(ASSETS.map((a) => c.add(a).catch(() => undefined)))).then(() => self.skipWaiting()));
